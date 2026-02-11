@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+*.venv
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Django specific
+*.sqlite3
+*.log
+/staticfiles/
+media/
+*.pyc
+
+# Machine Learning models
+*.pkl
+*.h5
+
+# OS files
+.DS_Store
+Thumbs.db
