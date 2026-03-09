@@ -1,28 +1,52 @@
-# Handwritten Digit Recognition using SVM and Django
+# Handwritten Digit Recognization
 
-## Overview
+## 🎥 YouTube Demo
+(Add YouTube video link here after upload)
 
-This project demonstrates **handwritten digit recognition** using the **MNIST dataset** and a **Support Vector Machine (SVM)**. The trained model is saved and can later be used in a Django application to predict digits.
+## Project Description
+A web-based handwritten digit recognition system using Support Vector Machine (SVM) and Django. The application allows users to draw digits on a canvas and get real-time predictions using a machine learning model trained on the MNIST dataset.
 
-- **Machine Learning Part:** Train an SVM model on MNIST digits (0–9).
-- **Web App Part (Django):** Use the trained model to predict handwritten digits uploaded through a web interface.
+## Tech Stack
+- **Backend**: Django 4.2.23
+- **Machine Learning**: Scikit-learn SVM, TensorFlow (for MNIST dataset)
+- **Image Processing**: Pillow, NumPy
+- **Model Serialization**: Joblib
+- **Database**: SQLite (for prediction history)
 
----
+## How to Run
+
+### 1. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Train the Model
+```bash
+python train_model.py
+```
+This will download the MNIST dataset and train an SVM model, saving it as `mnist_model.pkl`.
+
+### 3. Set Up Django Database
+```bash
+python manage.py migrate
+```
+
+### 4. Run the Development Server
+```bash
+python manage.py runserver
+```
+
+### 5. Access the Application
+Open your browser and navigate to `http://localhost:8000` to start using the digit recognition interface.
+
+## Local Server (Optional)
+For production deployment, use:
+```bash
+python manage.py runserver 0.0.0.0:8000
+```
 
 ## Features
-
-- Train an SVM model on the MNIST dataset.
-- Normalize and flatten handwritten digit images for training.
-- Save the trained model as `mnist_model.pkl`.
-- Check the model accuracy on the test set.
-- Django backend for serving predictions (optional extension).
-
----
-
-## Requirements
-
-Make sure you have **Python 3.8+** installed.  
-Install the required packages:
-
-```bash
-pip install numpy tensorflow scikit-learn joblib django
+- Real-time digit prediction from hand-drawn input
+- Prediction history tracking
+- Confidence scoring for predictions
+- Clean, responsive web interface
